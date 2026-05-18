@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Sinónimos, Antónimos y Polisemia</title>
+    <!-- Importación de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para un diseño moderno y limpio -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos atractivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#115e59',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Animaciones personalizadas */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-pulse {
+            animation: correctPulse 0.5s ease-in-out;
+        }
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); background-color: #d1fae5; }
+        }
+        .incorrect-shake {
+            animation: incorrectShake 0.4s ease-in-out;
+        }
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 selection:bg-teal-200">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-700 text-white shadow-lg relative overflow-hidden">
+        <!-- Decoraciones de fondo con SVG abstractos -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="absolute -left-16 -top-16 w-64 h-64 text-white" fill="currentColor" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" />
+            </svg>
+            <svg class="absolute right-10 bottom-0 w-80 h-80 text-white" fill="currentColor" viewBox="0 0 100 100">
+                <polygon points="50,15 90,85 10,85" />
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-8 relative z-10">
+            <!-- Nota de Autor Destacada en la parte superior -->
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 border border-white/30 tracking-wide">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Recurso creado por el profesor GEMAY ANDRES SANCHEZ VERA</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-2 drop-shadow-sm">
+                Sinónimos, Antónimos y Polisemia
+            </h1>
+            <p class="text-teal-100 text-base sm:text-lg max-w-2xl font-light">
+                Explora el fascinante universo de las palabras, expande tu vocabulario y demuestra tus habilidades lingüísticas con esta guía de estudio interactiva.
+            </p>
+            
+            <!-- Indicador de área pedagógica -->
+            <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="bg-teal-800/60 px-3 py-1 rounded-md border border-teal-500/40 text-teal-200">Área: Lengua Castellana</span>
+                <span class="bg-emerald-800/60 px-3 py-1 rounded-md border border-emerald-500/40 text-emerald-200">Grado: Séptimo (7°)</span>
+                <span class="bg-cyan-800/60 px-3 py-1 rounded-md border border-cyan-500/40 text-cyan-200">Eje temático: Semántica</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN DE PESTAÑAS -->
+    <nav class="sticky top-0 bg-white shadow-md z-40 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-around sm:justify-start gap-1 sm:gap-6 overflow-x-auto py-3">
+                <button onclick="switchTab('teoria')" id="tab-teoria" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 bg-teal-50 text-teal-700 border-b-2 border-teal-600">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Teoría</span>
+                </button>
+                <button onclick="switchTab('videos')" id="tab-videos" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 text-slate-500 hover:text-teal-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-play-circle"></i>
+                    <span>Videos Educativos</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 text-slate-500 hover:text-teal-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Reto Interactivo (Quiz)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- SECCIÓN 1: TEORÍA -->
+        <section id="content-teoria" class="tab-content fade-in space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4 border-b pb-3 flex items-center gap-3">
+                    <span class="bg-teal-500 text-white p-2 rounded-lg text-sm"><i class="fa-solid fa-graduation-cap"></i></span>
+                    ¿Qué aprenderemos hoy?
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed mb-6">
+                    Las palabras en el idioma español no son estáticas ni aisladas; poseen ricas relaciones entre sí que nos permiten enriquecer nuestra redacción, evitar repeticiones innecesarias y comprender múltiples sentidos a partir del contexto. A continuación, estudiaremos tres relaciones semánticas fundamentales:
+                </p>
+
+                <!-- Tarjetas de Conceptos Clave -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Sinónimos Card -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50/50 p-6 rounded-xl border border-amber-200 shadow-sm transition-all duration-300 hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-amber-500 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-equals"></i></span>
+                            <h3 class="text-xl font-bold text-amber-900">Sinónimos</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Son aquellas palabras que tienen un <strong>significado igual o muy similar</strong>, pero se escriben de manera diferente. Su uso es clave para evitar la monotonía en los textos.
+                        </p>
+                        <div class="bg-white/80 rounded-lg p-3 border border-amber-100">
+                            <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">Ejemplos Prácticos:</h4>
+                            <ul class="space-y-1.5 text-xs text-slate-600">
+                                <li>✨ <strong class="text-amber-900">Alegre</strong> ↔ Contento / Satisfecho</li>
+                                <li>✨ <strong class="text-amber-900">Rápido</strong> ↔ Veloz / Velozmente</li>
+                                <li>✨ <strong class="text-amber-900">Adicionar</strong> ↔ Sumar / Agregar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Antónimos Card -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-blue-50/50 p-6 rounded-xl border border-indigo-200 shadow-sm transition-all duration-300 hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-indigo-500 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-right-left"></i></span>
+                            <h3 class="text-xl font-bold text-indigo-900">Antónimos</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Son términos que expresan <strong>ideas completamente opuestas o contrarias</strong> entre sí. Nos permiten contrastar ideas, cualidades, estados o acciones.
+                        </p>
+                        <div class="bg-white/80 rounded-lg p-3 border border-indigo-100">
+                            <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-2">Ejemplos Prácticos:</h4>
+                            <ul class="space-y-1.5 text-xs text-slate-600">
+                                <li>✨ <strong class="text-indigo-900">Rápido</strong> ↔ Lento / Pausado</li>
+                                <li>✨ <strong class="text-indigo-900">Valiente</strong> ↔ Cobarde / Temeroso</li>
+                                <li>✨ <strong class="text-indigo-900">Construir</strong> ↔ Destruir / Demoler</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Polisemia Card -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50/50 p-6 rounded-xl border border-emerald-200 shadow-sm transition-all duration-300 hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-emerald-500 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-layer-group"></i></span>
+                            <h3 class="text-xl font-bold text-emerald-900">Polisemia</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Se presenta cuando una <strong>misma palabra posee diversos significados</strong> que guardan alguna relación lógica o de semejanza. El contexto define cuál usar.
+                        </p>
+                        <div class="bg-white/80 rounded-lg p-3 border border-emerald-100">
+                            <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">Ejemplos Prácticos:</h4>
+                            <ul class="space-y-1.5 text-xs text-slate-600">
+                                <li>✨ <strong class="text-emerald-900">Planta</strong> ↔ Ser vegetal / Piso de edificio / Base del pie</li>
+                                <li>✨ <strong class="text-emerald-900">Banco</strong> ↔ Entidad financiera / Asiento largo / Grupo de peces</li>
+                                <li>✨ <strong class="text-emerald-900">Copa</strong> ↔ Vaso con pie / Parte alta del árbol / Trofeo deportivo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Análisis Técnico Adicional -->
+            <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-3">
+                        <span class="bg-emerald-500 text-slate-950 text-xs font-bold px-2.5 py-1 rounded">Consejo de Estudio</span>
+                        <h3 class="text-xl sm:text-2xl font-bold">La importancia del contexto en la Polisemia</h3>
+                        <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
+                            A diferencia del homónimo, en la polisemia una sola palabra tiene significados conectados por su aspecto formal o funcional. Por ejemplo, llamamos "copa" a un trofeo deportivo y a la parte superior de un árbol porque ambos tienen formas coronadas o elevadas. ¡El contexto de la frase te dirá cuál es la acepción correcta!
+                        </p>
+                    </div>
+                    <div class="w-full md:w-auto">
+                        <button onclick="switchTab('quiz')" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-500 hover:to-emerald-500 text-slate-950 px-6 py-3 rounded-xl font-bold transition-all transform hover:scale-105 active:scale-95 shadow-lg">
+                            <span>Ir al Reto Interactivos (Quiz)</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: VIDEOS EDUCATIVOS -->
+        <section id="content-videos" class="tab-content hidden fade-in space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4 border-b pb-3 flex items-center gap-3">
+                    <span class="bg-rose-500 text-white p-2 rounded-lg text-sm"><i class="fa-solid fa-play"></i></span>
+                    Aulas Virtuales: Aprende con Videos
+                </h2>
+                <p class="text-slate-600 text-base mb-6">
+                    Selecciona uno de los siguientes videos educativos recomendados para profundizar en el tema. Puedes alternar libremente entre los contenidos de Sinónimos/Antónimos y Polisemia.
+                </p>
+
+                <!-- Selector de Videos -->
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button onclick="changeVideo('syn_ant')" id="btn-video-syn" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-rose-50 border-rose-200 text-rose-700 shadow-sm">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>Sinónimos y Antónimos</span>
+                    </button>
+                    <button onclick="changeVideo('polysemy')" id="btn-video-poly" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-white border-slate-200 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-brands fa-youtube text-slate-400"></i>
+                        <span>Palabras Polisémicas</span>
+                    </button>
+                </div>
+
+                <!-- Contenedores de Video -->
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-slate-200 aspect-video bg-slate-100">
+                    <!-- Video 1: Sinónimos y Antónimos (Happy Learning) -->
+                    <div id="video-syn_ant" class="w-full h-full">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/148UXakrNpA?rel=0" title="Los Sinónimos y los Antónimos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <!-- Video 2: Polisemia (Clases Particulares en Ávila) -->
+                    <div id="video-polysemy" class="w-full h-full hidden">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/_JUKbTKQ0Z0?rel=0" title="Las palabras polisémicas para niños" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Búsqueda y Enlaces de Respaldo -->
+                <div class="mt-8 bg-slate-50 rounded-xl p-5 border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-teal-600"></i>
+                        ¿No puedes ver los videos?
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Si tu navegador bloquea la inserción de videos o no tienes conexión directa a YouTube integrada, puedes buscarlos usando los siguientes enlaces alternativos preparados para ti:
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.youtube.com/results?search_query=sinonimos+antonimos+polisemia+grado+7+Colombia" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all">
+                            <span>Búsqueda sugerida en YouTube</span>
+                            <i class="fa-solid fa-external-link text-[10px]"></i>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=148UXakrNpA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all">
+                            <span>Enlace alternativo (Video 1)</span>
+                            <i class="fa-solid fa-external-link text-[10px]"></i>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=_JUKbTKQ0Z0" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all">
+                            <span>Enlace alternativo (Video 2)</span>
+                            <i class="fa-solid fa-external-link text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: RETO INTERACTIVO (QUIZ) -->
+        <section id="content-quiz" class="tab-content hidden fade-in space-y-6">
+            
+            <!-- CONTENEDOR PRINCIPAL DEL QUIZ -->
+            <div id="quiz-container" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                
+                <!-- Pantalla Inicial -->
+                <div id="quiz-start-screen" class="text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Prueba de Habilidades Semánticas</h3>
+                        <p class="text-slate-500 max-w-md mx-auto text-sm sm:text-base">
+                            Este quiz consta de 10 preguntas diseñadas para evaluar tu comprensión sobre sinónimos, antónimos y polisemia.
+                        </p>
+                    </div>
+
+                    <!-- Estructura del examen -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs sm:text-sm">
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900">
+                            <span class="block font-bold text-lg">4</span>
+                            Preguntas de Sinónimos
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-indigo-900">
+                            <span class="block font-bold text-lg">4</span>
+                            Preguntas de Antónimos
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-900">
+                            <span class="block font-bold text-lg">2</span>
+                            Preguntas de Polisemia
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="startQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-teal-600/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all text-base">
+                            Comenzar el Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Juego Activa -->
+                <div id="quiz-active-screen" class="hidden space-y-6">
+                    <!-- Barra de Progreso Superior -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs sm:text-sm font-semibold">
+                            <span id="quiz-progress-text" class="text-slate-500">Pregunta 1 de 10</span>
+                            <span id="quiz-category-badge" class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-xs">Categoría</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-teal-500 transition-all duration-300" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Enunciado de la Pregunta -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                        <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            Cargando pregunta...
+                        </h3>
+                    </div>
+
+                    <!-- Opciones de Respuesta -->
+                    <div id="quiz-options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Botones de respuesta inyectados dinámicamente -->
+                    </div>
+
+                    <!-- Botón de Siguiente (inicialmente deshabilitado/oculto) -->
+                    <div id="quiz-action-container" class="flex justify-end pt-4 hidden">
+                        <button onclick="nextQuestion()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-lg flex items-center gap-2 shadow-md transition-all">
+                            <span>Continuar</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Resultados -->
+                <div id="quiz-results-screen" class="hidden text-center py-6 space-y-6">
+                    <div class="w-24 h-24 mx-auto flex items-center justify-center rounded-full text-5xl bg-slate-100 shadow-inner" id="result-icon-container">
+                        🎉
+                    </div>
+                    
+                    <div class="space-y-1 text-center">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">¡Reto Completado!</h3>
+                        <p id="result-motivational" class="text-slate-500 text-sm sm:text-base max-w-md mx-auto px-4">
+                            ¡Buen esfuerzo! Sigue practicando para perfeccionar tus destrezas idiomáticas.
+                        </p>
+                    </div>
+
+                    <!-- Marcador de Puntaje Principal -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 max-w-md mx-auto flex flex-col items-center justify-center shadow-inner">
+                        <span class="text-xs uppercase font-extrabold text-slate-400 tracking-widest mb-1">Tu Puntuación</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="result-score" class="text-5xl sm:text-6xl font-black text-teal-600">8</span>
+                            <span class="text-xl font-bold text-slate-400">/ 10</span>
+                        </div>
+                        <p id="result-percentage" class="text-xs font-semibold text-slate-500 mt-2">Aprobaste con el 80% de respuestas correctas</p>
+                    </div>
+
+                    <!-- Desglose de Rendimiento Pedagógico -->
+                    <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-xl p-4 text-left space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b pb-1.5"><i class="fa-solid fa-chart-bar mr-1"></i> Rendimiento por categorías</h4>
+                        
+                        <!-- Sinónimos -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>Sinónimos (4 preg.)</span>
+                                <span id="perf-synonyms">3/4</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div id="perf-bar-synonyms" class="h-full bg-amber-500" style="width: 75%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Antónimos -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>Antónimos (4 preg.)</span>
+                                <span id="perf-antonyms">3/4</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div id="perf-bar-antonyms" class="h-full bg-indigo-500" style="width: 75%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Polisemia -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>Polisemia (2 preg.)</span>
+                                <span id="perf-polysemy">2/2</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div id="perf-bar-polysemy" class="h-full bg-emerald-500" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acciones Finales -->
+                    <div class="pt-4 flex flex-wrap gap-4 justify-center">
+                        <button onclick="restartQuiz()" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all active:scale-95">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Intentar de nuevo</span>
+                        </button>
+                        <button onclick="switchTab('teoria')" class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-6 py-3 rounded-xl shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Repasar Teoría</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 text-sm border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-8 space-y-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <p class="font-bold text-slate-100">Guía Didáctica de Lengua Castellana</p>
+                    <p class="text-xs text-slate-500">Recurso educativo digital interactivo de libre distribución.</p>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-lg border border-slate-700/50">
+                    <i class="fa-solid fa-user-tie text-teal-400 text-lg"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Autor principal</p>
+                        <p class="text-xs font-bold text-slate-200">Prof. Gemay Andrés Sánchez Vera</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-4 text-center text-xs text-slate-600">
+                <p>&copy; 2026. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DE CONTROL Y LOGICA -->
+    <script>
+        // Banco de preguntas de evaluación (10 preguntas estructuradas)
+        const quizDatabase = [
+            // SINÓNIMOS (4 preguntas)
+            {
+                category: 'sinonimos',
+                categoryLabel: 'Sinónimos',
+                question: '¿Cuál es un sinónimo directo de la palabra "alegre"?',
+                options: [
+                    { key: 'A', text: 'Triste' },
+                    { key: 'B', text: 'Contento', correct: true },
+                    { key: 'C', text: 'Enojado' },
+                    { key: 'D', text: 'Rápido' }
+                ],
+                explanation: 'La palabra "contento" comparte el mismo campo de significado que "alegre", indicando regocijo y felicidad.'
+            },
+            {
+                category: 'sinonimos',
+                categoryLabel: 'Sinónimos',
+                question: 'Identifica el sinónimo de la palabra resaltada: "El camino era muy <strong class=\"text-teal-600\">pedregoso</strong> y difícil para transitar."',
+                options: [
+                    { key: 'A', text: 'Pavimentado' },
+                    { key: 'B', text: 'Rocoso', correct: true },
+                    { key: 'C', text: 'Corto' },
+                    { key: 'D', text: 'Suave' }
+                ],
+                explanation: '"Pedregoso" hace referencia a un terreno lleno de piedras, por lo tanto "rocoso" es el sinónimo más adecuado.'
+            },
+            {
+                category: 'sinonimos',
+                categoryLabel: 'Sinónimos',
+                question: 'Selecciona el mejor sinónimo de la palabra "adicionar":',
+                options: [
+                    { key: 'A', text: 'Restar' },
+                    { key: 'B', text: 'Multiplicar' },
+                    { key: 'C', text: 'Sumar', correct: true },
+                    { key: 'D', text: 'Dividir' }
+                ],
+                explanation: '"Adicionar" proviene de la acción de agregar o añadir, lo cual es equivalente a la operación matemática de "sumar".'
+            },
+            {
+                category: 'sinonimos',
+                categoryLabel: 'Sinónimos',
+                question: '¿Cuál de las siguientes opciones contiene una pareja de palabras estrictamente sinónimas?',
+                options: [
+                    { key: 'A', text: 'Gigante - Enorme', correct: true },
+                    { key: 'B', text: 'Claro - Oscuro' },
+                    { key: 'C', text: 'Subir - Bajar' },
+                    { key: 'D', text: 'Copiar - Borrar' }
+                ],
+                explanation: '"Gigante" y "enorme" se refieren a magnitudes excepcionalmente grandes. Las otras opciones representan relaciones opuestas (antónimos).'
+            },
+            
+            // ANTÓNIMOS (4 preguntas)
+            {
+                category: 'antonimos',
+                categoryLabel: 'Antónimos',
+                question: '¿Cuál es el antónimo directo de la palabra "rápido"?',
+                options: [
+                    { key: 'A', text: 'Veloz' },
+                    { key: 'B', text: 'Lento', correct: true },
+                    { key: 'C', text: 'Prisa' },
+                    { key: 'D', text: 'Ligero' }
+                ],
+                explanation: 'El antónimo es el contrario. Lo opuesto a realizar un desplazamiento a gran velocidad (rápido) es hacerlo de forma pausada (lento).'
+            },
+            {
+                category: 'antonimos',
+                categoryLabel: 'Antónimos',
+                question: 'Encuentra el antónimo de la palabra resaltada: "La respuesta del estudiante fue muy <strong class=\"text-teal-600\">acertada</strong>."',
+                options: [
+                    { key: 'A', text: 'Correcta' },
+                    { key: 'B', text: 'Inteligente' },
+                    { key: 'C', text: 'Errónea', correct: true },
+                    { key: 'D', text: 'Precisa' }
+                ],
+                explanation: 'Una respuesta "acertada" es la que da en el blanco o es correcta. Su antónimo absoluto es "errónea", es decir, equivocada.'
+            },
+            {
+                category: 'antonimos',
+                categoryLabel: 'Antónimos',
+                question: '¿Cuál es el antónimo correcto de "valiente"?',
+                options: [
+                    { key: 'A', text: 'Cobarde', correct: true },
+                    { key: 'B', text: 'Atrevido' },
+                    { key: 'C', text: 'Fuerte' },
+                    { key: 'D', text: 'Audaz' }
+                ],
+                explanation: 'Alguien que demuestra coraje ante el peligro es "valiente". Su contraparte, que muestra miedo o falta de valor, es un "cobarde".'
+            },
+            {
+                category: 'antonimos',
+                categoryLabel: 'Antónimos',
+                question: 'Selecciona la opción que presenta una relación clara y correcta de antónimos:',
+                options: [
+                    { key: 'A', text: 'Escuchar - Oír' },
+                    { key: 'B', text: 'Construir - Destruir', correct: true },
+                    { key: 'C', text: 'Caminar - Andar' },
+                    { key: 'D', text: 'Recordar - Memorizar' }
+                ],
+                explanation: '"Construir" (crear, edificar) y "destruir" (arruinar, demoler) son términos contrarios. Las demás opciones son sinónimos o cuasi-sinónimos.'
+            },
+
+            // POLISEMIA (2 preguntas)
+            {
+                category: 'polisemia',
+                categoryLabel: 'Polisemia',
+                question: '¿Cuál de los siguientes significados <strong class=\"text-rose-600\">NO</strong> corresponde a la palabra polisémica "planta"?',
+                options: [
+                    { key: 'A', text: 'Parte inferior del pie humano.' },
+                    { key: 'B', text: 'Vegetal que vive y crece fijado a la tierra.' },
+                    { key: 'C', text: 'Cada uno de los pisos o niveles de un edificio.' },
+                    { key: 'D', text: 'Pieza metálica que sirve para asegurar las puertas.', correct: true }
+                ],
+                explanation: 'La pieza que asegura puertas se llama "pestillo", "cerrojo" o "cerradura". Los otros tres sí corresponden a significados de "planta".'
+            },
+            {
+                category: 'polisemia',
+                categoryLabel: 'Polisemia',
+                question: 'La palabra "banco" es polisémica. ¿En cuál de las siguientes oraciones se usa con el significado de "entidad financiera"?',
+                options: [
+                    { key: 'A', text: 'Me senté en el banco del parque a leer un libro.' },
+                    { key: 'B', text: 'Un enorme banco de peces nadaba cerca del arrecife.' },
+                    { key: 'C', text: 'Fui al banco a retirar mis ahorros para el semestre.', correct: true },
+                    { key: 'D', text: 'El carpintero trabaja sobre su banco de madera.' },
+                ],
+                explanation: 'En la opción C, "banco" se asocia directamente a transacciones de dinero y custodia de fondos (entidad financiera).'
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let categoryScores = {
+            sinonimos: { correct: 0, total: 4 },
+            antonimos: { correct: 0, total: 4 },
+            polisemia: { correct: 0, total: 2 }
+        };
+        let answered = false;
+
+        // Control de navegación entre pestañas principales
+        function switchTab(tabName) {
+            // Ocultar todos los contenidos de pestañas
+            document.querySelectorAll('.tab-content').forEach(element => {
+                element.classList.add('hidden');
+            });
+            
+            // Remover estilos de activación en botones de pestañas
+            const tabs = ['teoria', 'videos', 'quiz'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (btn) {
+                    btn.className = "flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 text-slate-500 hover:text-teal-600 hover:bg-slate-50";
+                }
+            });
+
+            // Mostrar el contenido seleccionado
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+            // Aplicar estilo activo a la pestaña clicada
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 bg-teal-50 text-teal-700 border-b-2 border-teal-600";
+            }
+        }
+
+        // Alternador de videos instructivos en la sección multimedia
+        function changeVideo(videoKey) {
+            const btnSyn = document.getElementById('btn-video-syn');
+            const btnPoly = document.getElementById('btn-video-poly');
+            const iframeSyn = document.getElementById('video-syn_ant');
+            const iframePoly = document.getElementById('video-polysemy');
+
+            if (videoKey === 'syn_ant') {
+                iframeSyn.classList.remove('hidden');
+                iframePoly.classList.add('hidden');
+                
+                btnSyn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-rose-50 border-rose-200 text-rose-700 shadow-sm";
+                btnPoly.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            } else {
+                iframeSyn.classList.add('hidden');
+                iframePoly.classList.remove('hidden');
+
+                btnSyn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+                btnPoly.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all border bg-rose-50 border-rose-200 text-rose-700 shadow-sm";
+            }
+        }
+
+        // Iniciar el quiz interactivo
+        function startQuiz() {
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-results-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            categoryScores = {
+                sinonimos: { correct: 0, total: 4 },
+                antonimos: { correct: 0, total: 4 },
+                polisemia: { correct: 0, total: 2 }
+            };
+            
+            loadQuestion();
+        }
+
+        // Cargar y pintar la pregunta actual
+        function loadQuestion() {
+            answered = false;
+            document.getElementById('quiz-action-container').classList.add('hidden');
+            
+            const currentQuestion = quizDatabase[currentQuestionIndex];
+            
+            // Actualizar interfaz de progreso
+            document.getElementById('quiz-progress-text').innerText = `Pregunta ${currentQuestionIndex + 1} de ${quizDatabase.length}`;
+            document.getElementById('quiz-category-badge').innerText = currentQuestion.categoryLabel;
+            
+            // Estilo dinámico de etiqueta de categoría
+            const badge = document.getElementById('quiz-category-badge');
+            if (currentQuestion.category === 'sinonimos') {
+                badge.className = "bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-semibold";
+            } else if (currentQuestion.category === 'antonimos') {
+                badge.className = "bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold";
+            } else {
+                badge.className = "bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold";
+            }
+
+            const percentProgress = ((currentQuestionIndex + 1) / quizDatabase.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percentProgress}%`;
+
+            // Establecer texto de la pregunta
+            document.getElementById('quiz-question-text').innerHTML = currentQuestion.question;
+
+            // Renderizar las opciones
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 flex items-center gap-3 transition-all duration-200 group relative focus:outline-none focus:ring-2 focus:ring-teal-500";
+                btn.onclick = () => selectOption(btn, opt);
+                
+                // Letra de Opción (A, B, C, D) estilizada
+                const keyBadge = document.createElement('span');
+                keyBadge.className = "w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm border border-slate-200 transition-colors group-hover:bg-teal-500 group-hover:text-white";
+                keyBadge.innerText = opt.key;
+
+                // Texto de la respuesta
+                const textSpan = document.createElement('span');
+                textSpan.className = "text-slate-700 text-sm sm:text-base font-medium flex-grow";
+                textSpan.innerText = opt.text;
+
+                // Indicador visual de acierto/error (inicialmente vacío)
+                const iconContainer = document.createElement('span');
+                iconContainer.className = "hidden text-lg";
+                iconContainer.id = `icon-${opt.key}`;
+
+                btn.appendChild(keyBadge);
+                btn.appendChild(textSpan);
+                btn.appendChild(iconContainer);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Manejar la selección de una opción de respuesta
+        function selectOption(selectedBtn, option) {
+            if (answered) return; // Evitar que cambien la opción después de responder
+            answered = true;
+
+            const currentQuestion = quizDatabase[currentQuestionIndex];
+            const optionsContainer = document.getElementById('quiz-options-container');
+            const buttons = optionsContainer.getElementsByTagName('button');
+
+            // Deshabilitar el hover en los botones
+            for (let btn of buttons) {
+                btn.classList.remove('hover:border-teal-500', 'hover:bg-teal-50/50');
+                btn.classList.add('cursor-default');
+            }
+
+            if (option.correct) {
+                // Respuesta correcta
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'correct-pulse');
+                const keyBadge = selectedBtn.querySelector('span');
+                keyBadge.className = "w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center text-sm border border-emerald-600";
+                
+                const icon = selectedBtn.querySelector('[id^="icon-"]');
+                icon.className = "text-emerald-600 block";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                
+                score++;
+                categoryScores[currentQuestion.category].correct++;
+            } else {
+                // Respuesta incorrecta
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'incorrect-shake');
+                const keyBadge = selectedBtn.querySelector('span');
+                keyBadge.className = "w-8 h-8 rounded-lg bg-rose-500 text-white font-bold flex items-center justify-center text-sm border border-rose-600";
+
+                const icon = selectedBtn.querySelector('[id^="icon-"]');
+                icon.className = "text-rose-600 block";
+                icon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+
+                // Mostrar la opción correcta visualmente para facilitar aprendizaje
+                for (let btn of buttons) {
+                    const optText = btn.querySelector('span:nth-child(2)').innerText;
+                    const matchOpt = currentQuestion.options.find(o => o.text === optText);
+                    if (matchOpt && matchOpt.correct) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50/50');
+                        const kBadge = btn.querySelector('span');
+                        kBadge.className = "w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center text-sm border border-emerald-600";
+                        const cIcon = btn.querySelector('[id^="icon-"]');
+                        cIcon.className = "text-emerald-500 block";
+                        cIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                    }
+                }
+            }
+
+            // Inyectar cuadro de explicación pedagógica de manera interactiva
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = "mt-4 p-4 rounded-xl text-xs sm:text-sm bg-slate-50 border-l-4 border-teal-500 text-slate-600 fade-in";
+            explanationDiv.innerHTML = `<strong class="text-teal-800 font-bold block mb-1">💡 Explicación Académica:</strong> ${currentQuestion.explanation}`;
+            
+            // Adjuntar bajo el contenedor de opciones
+            document.getElementById('quiz-options-container').after(explanationDiv);
+
+            // Guardar referencia para remover el elemento de explicación en la siguiente pregunta
+            selectedBtn.dataset.hasExplanation = "true";
+
+            // Mostrar el botón de continuación
+            document.getElementById('quiz-action-container').classList.remove('hidden');
+        }
+
+        // Cargar la siguiente pregunta del banco o ir a los resultados
+        function nextQuestion() {
+            // Eliminar cuadro de explicación del DOM si existe
+            const activeScreen = document.getElementById('quiz-active-screen');
+            const explanationBox = activeScreen.querySelector('.border-l-4');
+            if (explanationBox) {
+                explanationBox.remove();
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizDatabase.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Mostrar resultados de rendimiento al estudiante
+        function showResults() {
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-results-screen').classList.remove('hidden');
+
+            document.getElementById('result-score').innerText = score;
+            const percentage = (score / quizDatabase.length) * 100;
+            document.getElementById('result-percentage').innerText = `Lograste el ${percentage}% de aciertos en la prueba.`;
+
+            // Personalizar mensaje de motivación e iconos de acuerdo al puntaje
+            const iconContainer = document.getElementById('result-icon-container');
+            const motivText = document.getElementById('result-motivational');
+
+            if (score === 10) {
+                iconContainer.className = "w-24 h-24 mx-auto flex items-center justify-center rounded-full text-5xl bg-emerald-100 text-emerald-600 shadow-inner";
+                iconContainer.innerHTML = '👑';
+                motivText.innerHTML = '<strong class="text-emerald-800 font-bold">¡Desempeño Superior, Excelente!</strong> Tienes un dominio extraordinario de los conceptos semánticos. ¡Felicidades!';
+            } else if (score >= 8) {
+                iconContainer.className = "w-24 h-24 mx-auto flex items-center justify-center rounded-full text-5xl bg-teal-100 text-teal-600 shadow-inner";
+                iconContainer.innerHTML = '🌟';
+                motivText.innerHTML = '<strong class="text-teal-800 font-bold">¡Buen trabajo!</strong> Tu comprensión es muy sólida. Con un pequeño repaso serás completamente invencible.';
+            } else if (score >= 6) {
+                iconContainer.className = "w-24 h-24 mx-auto flex items-center justify-center rounded-full text-5xl bg-amber-100 text-amber-600 shadow-inner";
+                iconContainer.innerHTML = '👍';
+                motivText.innerHTML = '<strong class="text-amber-800 font-bold">¡Vas por buen camino!</strong> Lograste aprobar, pero te recomendamos revisar la sección de teoría y videos para asegurar los conceptos.';
+            } else {
+                iconContainer.className = "w-24 h-24 mx-auto flex items-center justify-center rounded-full text-5xl bg-rose-100 text-rose-600 shadow-inner";
+                iconContainer.innerHTML = '📚';
+                motivText.innerHTML = '<strong class="text-rose-800 font-bold">¡No te rindas!</strong> Las relaciones semánticas requieren práctica constante. Te sugerimos repasar la guía didáctica e intentarlo nuevamente.';
+            }
+
+            // Actualizar rendimiento individualizado en las barras
+            const synCorrect = categoryScores.sinonimos.correct;
+            const synTotal = categoryScores.sinonimos.total;
+            const synPct = (synCorrect / synTotal) * 100;
+            document.getElementById('perf-synonyms').innerText = `${synCorrect} / ${synTotal}`;
+            document.getElementById('perf-bar-synonyms').style.width = `${synPct}%`;
+
+            const antCorrect = categoryScores.antonimos.correct;
+            const antTotal = categoryScores.antonimos.total;
+            const antPct = (antCorrect / antTotal) * 100;
+            document.getElementById('perf-antonyms').innerText = `${antCorrect} / ${antTotal}`;
+            document.getElementById('perf-bar-antonimos').style.width = `${antPct}%`;
+
+            const polyCorrect = categoryScores.polisemia.correct;
+            const polyTotal = categoryScores.polisemia.total;
+            const polyPct = (polyCorrect / polyTotal) * 100;
+            document.getElementById('perf-polysemy').innerText = `${polyCorrect} / ${polyTotal}`;
+            document.getElementById('perf-bar-polysemy').style.width = `${polyPct}%`;
+        }
+
+        // Reiniciar quiz interactivo
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // Garantizar el inicio correcto de las funciones al cargar el navegador
+        window.onload = function() {
+            // Inicializar por defecto la primera pestaña
+            switchTab('teoria');
+        };
+    </script>
+</body>
+</html>
